@@ -3,17 +3,27 @@ plugins {
 }
 
 android {
+    enableKotlin = false
     namespace = "com.example.bvtnviewweb"
-    compileSdk = 34
+    // GeckoView 162 yêu cầu compile với Android API 37.2
+    compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "com.example.bvtnviewweb"
-        minSdk = 23
+        // GeckoView không hỗ trợ Android quá cũ; box X96 chạy Android 11 (API 30)
+        minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0-gecko"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Chỉ đóng gói thư viện native cho chip ARM (box TV) để APK nhỏ hơn.
+        // Bỏ x86/x86_64 => giảm ~1/2 dung lượng.
+        ndk {
+            abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a"))
+        }
     }
 
     buildTypes {
@@ -26,12 +36,16 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
 
 dependencies {
+    // Engine Firefox nhúng vào app – thay cho WebView hệ thống (bản 83 trên box quá cũ).
+    // "+" = lấy bản phát hành mới nhất. Sau khi build được, nên ghi cố định số phiên bản
+    // (xem trong External Libraries của Android Studio) để các lần build sau giống nhau.
+    implementation("org.mozilla.geckoview:geckoview:162.0.20261204170453")
 
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.8.0")

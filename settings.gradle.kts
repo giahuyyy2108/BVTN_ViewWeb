@@ -13,6 +13,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // GeckoView (engine Firefox) được phát hành trên Maven của Mozilla
+        maven { url = uri("https://maven.mozilla.org/maven2/") }
     }
 }
 

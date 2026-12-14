@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "BVTN Zoom",
+  "version": "1.0",
+  "description": "Thanh phóng to / thu nhỏ cho dashboard",
+  "browser_specific_settings": {
+    "gecko": { "id": "zoom@bvtn.local" }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["zoom.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

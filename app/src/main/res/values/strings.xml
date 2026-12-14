@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">BVTN View Web</string>
+    <string name="login_success">Đăng nhập thành công</string>
+    <string name="login_failure">Đăng nhập thất bại</string>
+    <string name="settings_saved">Đã lưu</string>
+    <string name="reloading">Đang tải lại…</string>
+    <string name="back_to_settings">Bấm Back lần nữa để vào cài đặt</string>
 </resources>
