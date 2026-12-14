@@ -11,7 +11,7 @@ import android.widget.Toast;
 
 public class ViewActivity extends AppCompatActivity {
 
-    private WebView View;
+    private WebView  View;
 
     private static final  String TEXT = "text";
 
@@ -37,6 +37,7 @@ public class ViewActivity extends AppCompatActivity {
 
         WebSettings websetting = View.getSettings();
         websetting.setJavaScriptEnabled(true);
+        websetting.setDomStorageEnabled(true);
         View.loadUrl(url);
 
 
