@@ -27,10 +27,17 @@ public class ViewActivity extends AppCompatActivity {
         View.setWebViewClient(new WebViewClient());
 //        View.loadUrl("http://"+UrlModel.murl);
 
-        View.loadUrl("http://"+getSharedPreferences(MainActivity.SHARED_PREFS,MODE_PRIVATE).getString(TEXT,""));
+        String url = getSharedPreferences(MainActivity.SHARED_PREFS, MODE_PRIVATE)
+                .getString(TEXT, "").trim();
+        if (url.isEmpty()) {
+            startActivity(new Intent(this, MainActivity.class));
+            finish();
+            return;
+        }
 
         WebSettings websetting = View.getSettings();
         websetting.setJavaScriptEnabled(true);
+        View.loadUrl(url);
 
 
 
